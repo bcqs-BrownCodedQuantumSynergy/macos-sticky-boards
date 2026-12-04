@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "engineer",
+  "name": "程序员",
+  "summary": "区分核心研发、代码评审、值班运维",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "深度研发",
+      "color": "teal",
+      "visible": true
+    },
+    "policy": {
+      "title": "评审联调",
+      "color": "blue",
+      "visible": true
+    },
+    "daily": {
+      "title": "运维日常",
+      "color": "slate",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "核心架构",
+    "版本迭代",
+    "技术债清理"
+  ]
+}

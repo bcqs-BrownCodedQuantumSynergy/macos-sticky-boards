@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "operations",
+  "name": "运营管理",
+  "summary": "统筹战略项目、跨部门跟进、例行流程事务",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "战略项目",
+      "color": "blue",
+      "visible": true
+    },
+    "policy": {
+      "title": "跨组跟进",
+      "color": "amber",
+      "visible": true
+    },
+    "daily": {
+      "title": "例行事务",
+      "color": "slate",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "季度重点",
+    "流程优化",
+    "外部合作"
+  ]
+}

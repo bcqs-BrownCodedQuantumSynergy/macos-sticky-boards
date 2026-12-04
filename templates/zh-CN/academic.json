@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "academic",
+  "name": "高校教师",
+  "summary": "兼顾学术研究、智库咨询、日常院系事务",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "理论研究",
+      "color": "purple",
+      "visible": true
+    },
+    "policy": {
+      "title": "政策研究",
+      "color": "blue",
+      "visible": true
+    },
+    "daily": {
+      "title": "日常事务",
+      "color": "green",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "在研课题",
+    "论文投稿",
+    "期刊审稿"
+  ]
+}

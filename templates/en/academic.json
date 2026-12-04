@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "academic",
+  "name": "Faculty Researcher",
+  "summary": "Structured for academic papers, advisory briefs, campus duties",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "Research",
+      "color": "purple",
+      "visible": true
+    },
+    "policy": {
+      "title": "Policy Briefs",
+      "color": "blue",
+      "visible": true
+    },
+    "daily": {
+      "title": "Admin Duties",
+      "color": "green",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "Research Grants",
+    "Manuscripts",
+    "Peer Review"
+  ]
+}

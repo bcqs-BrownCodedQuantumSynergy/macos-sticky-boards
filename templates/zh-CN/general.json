@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "general",
+  "name": "通用效率",
+  "summary": "适合多数个人知识工作者的三轨默认骨架",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "深度工作",
+      "color": "purple",
+      "visible": true
+    },
+    "policy": {
+      "title": "重点推进",
+      "color": "blue",
+      "visible": true
+    },
+    "daily": {
+      "title": "日常事务",
+      "color": "green",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "默认项目",
+    "季度目标"
+  ]
+}

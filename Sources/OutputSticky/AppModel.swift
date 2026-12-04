@@ -661,6 +661,25 @@ struct ProjectChoice: Identifiable, Equatable {
         }
     }
 
+    @discardableResult
+    func appendLocalProjectsIfMissing(_ names: [String]) -> Int {
+        var updated = localProjects
+        var added = 0
+        for raw in names {
+            let name = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !name.isEmpty, name.count <= 60 else { continue }
+            guard !updated.contains(where: { $0.name.caseInsensitiveCompare(name) == .orderedSame }) else { continue }
+            updated.append(LocalProjectItem(id: UUID().uuidString.lowercased(), name: name))
+            added += 1
+        }
+        guard added > 0 else { return 0 }
+        if (try? localProjectsStore.save(updated)) != nil {
+            localProjects = updated
+            return added
+        }
+        return 0
+    }
+
     func deleteLocalProject(id: String) -> String? {
         guard localProjects.count > 1 else { return "至少保留一个项目" }
         let updated = localProjects.filter { $0.id != id }

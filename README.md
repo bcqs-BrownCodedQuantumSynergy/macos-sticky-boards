@@ -7,7 +7,7 @@ A zero-dependency, local-first floating multi-board todo framework built with na
 ## Core Features
 
 - **Native macOS architecture**, pure Swift Package Manager build with zero external dependencies, menu-bar presence (`LSUIElement`), always-on-top floating window, true single-instance file locking.
-- **Customizable multi-board layout**, three simultaneous task panes paired with a bottom 1-year completion heatmap. Rename any board, choose from 7 heatmap color palettes, toggle board visibility from built-in Board Settings.
+- **Customizable multi-board layout**, three simultaneous task panes paired with a bottom 1-year completion heatmap. Switch among 7 built-in occupational templates (`General Focus`, `Faculty Researcher`, `Software Engineer`, `Graduate Student`, `Product Manager`, `Independent Creator`, `Operations Lead`), rename any board, pick from 7 palettes, toggle board visibility, or import/export shareable JSON templates ([templates/README.md](templates/README.md)).
 - **Local-first durability**, atomic JSON persistence (`0600` permissions), corrupted-file preservation, subtasks with independent completion dates, drag reordering within grouped deadlines.
 - **Inline rich typography**, fixed-size partial bold, italic editing (`⌘B`, `⌘I`, lightweight Markdown serialization), `Source Han Serif CN` paired with `Latin Modern Roman` (`1.08×` optical scale), automatic `0.25em` CJK-Latin display spacing.
 - **Optional sync adapters**, starts strictly offline in pure local mode. Enable macOS Calendar bidirectional sync with any writable calendar (iCloud, Google, Outlook, Local) from the calendar popover, or plug in a custom backend via `RemoteTaskSyncAdapter`.
@@ -48,9 +48,10 @@ STICKY_SIGN_IDENTITY="Apple Development: Your Name" \
 
 The test harness verifies:
 
-- 48 pure-Swift `StickyCoreChecks` covering task persistence, subtask rollup, board placement, three-way merge, rich text parsing, custom board preferences, optional calendar settings.
+- 49 pure-Swift `StickyCoreChecks` covering task persistence, subtask rollup, board placement, three-way merge, rich text parsing, occupational templates, custom board preferences, optional calendar settings.
 - 8-process single-instance file-lock race check (`scripts/check-single-instance.py`).
-- Headless AppKit/CoreText checks (`OutputSticky --check-local`) covering native calendar grid hit-testing, accessibility actions, font metrics, CJK-Latin spacing, local-only task round-trip.
+- Headless AppKit/CoreText checks (`OutputSticky --check-local`) covering native calendar grid hit-testing, accessibility actions, font metrics, CJK-Latin spacing, template switching, local-only task round-trip.
+- Schema check over every JSON file under `templates/`.
 
 ## Framework Architecture
 
@@ -58,6 +59,7 @@ The test harness verifies:
 Sources/
   StickyCore/                 # Pure Swift library (zero AppKit/SwiftUI)
     BoardPreferences.swift    # Custom board names, 7 palettes, visibility
+    BoardTemplates.swift      # 7 built-in occupational presets, JSON import/export
     CalendarSettings.swift    # Opt-in calendar binding persistence
     RemoteSyncAdapter.swift   # Extension protocol for custom sync backends
     Todos.swift               # Daily todos, subtasks, atomic JSON store

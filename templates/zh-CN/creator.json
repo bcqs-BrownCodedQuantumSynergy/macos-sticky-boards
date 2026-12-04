@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "creator",
+  "name": "独立创作者",
+  "summary": "适配长文创作、选题打磨、定时发布运营",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "内容创作",
+      "color": "coral",
+      "visible": true
+    },
+    "policy": {
+      "title": "选题策划",
+      "color": "amber",
+      "visible": true
+    },
+    "daily": {
+      "title": "发布运营",
+      "color": "teal",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "专栏长文",
+    "视频脚本",
+    "读者社群"
+  ]
+}

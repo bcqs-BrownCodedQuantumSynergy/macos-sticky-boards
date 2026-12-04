@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "general",
+  "name": "General Focus",
+  "summary": "Balanced three-track setup for general knowledge work",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "Deep Work",
+      "color": "purple",
+      "visible": true
+    },
+    "policy": {
+      "title": "Focus Projects",
+      "color": "blue",
+      "visible": true
+    },
+    "daily": {
+      "title": "Everyday",
+      "color": "green",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "General",
+    "Quarterly Goals"
+  ]
+}

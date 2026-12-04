@@ -149,7 +149,7 @@ struct StickyView: View {
                 .accessibilityLabel(model.syncMode == .remoteHTTP ? "刷新科研工作台" : "刷新系统日历")
             }
             Menu {
-                Button("板块设置…") { model.showingBoardSettings = true }
+                Button("职业模板 · 板块设置…") { model.showingBoardSettings = true }
                 if model.syncMode == .localOnly {
                     Button("管理本机项目…") { model.managingLocalProjects = true }
                 }

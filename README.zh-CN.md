@@ -7,7 +7,7 @@
 ## 核心特性
 
 - **零依赖原生架构**，纯 SwiftPM 管理，不封装 Electron，不引入第三方包；支持菜单栏常驻（`LSUIElement`）、窗口置顶、跨桌面显示、POSIX 文件锁单实例保护。
-- **自定义三板块布局**，同屏展示三个任务列表，底部常驻近一年完成热力图；在「板块设置」中可自由修改各板块名称、切换 7 套热力图配色、按需隐藏任意板块（至少保留一个可见）。
+- **职业模板一键切换**，内置 7 套常见职业预设（通用效率、高校教师、程序员、硕博学生、产品经理、独立创作者、运营管理），在「职业模板 · 板块设置」中点选即可预览三板块名称、配色，支持导入导出标准 JSON 模板（见 [templates/README.md](templates/README.md)），也可逐项自由改名、换色、按需隐藏板块（至少保留一个可见）。
 - **本地优先存储**，所有待办以 `0600` 权限原子写入本机 Application Support 目录，损坏文件原样保留不覆盖；支持子待办独立完成日统计、分组内拖拽排序。
 - **精细富文本排版**，锁定字号的局部加粗斜体编辑（`⌘B`、`⌘I`），轻量 Markdown 序列化；默认采用思源宋体（回退系统华文宋体）搭配 `Latin Modern Roman`（`1.08×` 光学比例），渲染层自动加入 `0.25em` 中英数字视觉留白。
 - **可选同步扩展位**，首次启动完全离线，不发起网络请求；需要日历联动时，在日历面板勾选启用即可下拉任选本机 macOS 日历中的可写日历（iCloud、Google、Outlook、本机日历）；需要云端同步时，可实现 [RemoteSyncAdapter.swift](Sources/StickyCore/RemoteSyncAdapter.swift) 中的 `RemoteTaskSyncAdapter` 协议接入自定义后端。
@@ -48,9 +48,10 @@ STICKY_SIGN_IDENTITY="Apple Development: Your Name" \
 
 验收脚本自动执行：
 
-- 48 组 `StickyCoreChecks` 纯 Swift 核心检查（任务持久化、子待办统计、三向合并、自定义板块配置、可选日历设置、富文本解析）。
+- 49 组 `StickyCoreChecks` 纯 Swift 核心检查（任务持久化、子待办统计、三向合并、职业模板往返、自定义板块配置、可选日历设置、富文本解析）。
 - 8 进程并发单实例锁竞争验收（[check-single-instance.py](scripts/check-single-instance.py)）。
-- 原生界面引擎检查（`OutputSticky --check-local`），验证原生日历热力图 371 格命中、辅助功能操作、字体字重、中英自动留白、纯本地任务读写闭环。
+- 原生界面引擎检查（`OutputSticky --check-local`），验证原生日历热力图 371 格命中、辅助功能操作、字体字重、中英自动留白、职业模板切换、纯本地任务读写闭环。
+- `templates/` 下 14 份中英文职业模板 JSON 结构校验。
 
 ## 私人定制分叉方式
 

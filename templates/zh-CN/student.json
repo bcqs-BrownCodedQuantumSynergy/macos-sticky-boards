@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "student",
+  "name": "硕博学生",
+  "summary": "聚焦学位论文、课程实验、校园生活安排",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "学位论文",
+      "color": "purple",
+      "visible": true
+    },
+    "policy": {
+      "title": "课程实验",
+      "color": "amber",
+      "visible": true
+    },
+    "daily": {
+      "title": "校园日常",
+      "color": "green",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "毕业论文",
+    "文献阅读",
+    "实验复现"
+  ]
+}
