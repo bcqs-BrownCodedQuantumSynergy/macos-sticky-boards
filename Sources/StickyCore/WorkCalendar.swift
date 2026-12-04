@@ -1,6 +1,6 @@
 import Foundation
 
-public enum WorkCalendarCategory: String, CaseIterable, Identifiable {
+public enum WorkCalendarCategory: String, CaseIterable, Identifiable, Codable, Sendable {
     case research = "理论研究工作"
     case policy = "政策研究工作"
     case daily = "事务性工作"

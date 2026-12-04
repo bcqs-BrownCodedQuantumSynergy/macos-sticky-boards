@@ -49,6 +49,8 @@ struct ProjectChoice: Identifiable, Equatable {
     @Published var showingBoardSettings = false
     @Published var localProjects: [LocalProjectItem] = []
     @Published var managingLocalProjects = false
+    @Published var llmSettings: LLMSettings
+    @Published var showingLLMInbox = false
     @Published var now = Date()
     @Published var calendarWeeks = DeliveryCalendar.weeks()
     @Published var todos: [TodoItem] = []
@@ -93,6 +95,7 @@ struct ProjectChoice: Identifiable, Equatable {
     var researchStore: ResearchFileStore { ResearchFileStore(url: support.appendingPathComponent("research-tasks.json")) }
     var boardPreferencesStore: BoardPreferencesStore { BoardPreferencesStore(url: support.appendingPathComponent("boards-config.json")) }
     var localProjectsStore: LocalProjectsStore { LocalProjectsStore(url: support.appendingPathComponent("local-projects.json")) }
+    var llmSettingsStore: LLMSettingsStore { LLMSettingsStore(url: support.appendingPathComponent("llm-config.json")) }
 
     var currentSynchronizationTasks: [CalendarSyncTask] { CalendarSyncTask.localTasks(research: tasks, daily: todos) }
     var internetSyncSucceeded: Bool {
@@ -235,6 +238,7 @@ struct ProjectChoice: Identifiable, Equatable {
         localProjects = (try? LocalProjectsStore(url: resolvedSupport.appendingPathComponent("local-projects.json"))
             .read(defaultName: AppProfile.current.defaultLocalProjectName))
             ?? [LocalProjectItem(id: "default-project", name: AppProfile.current.defaultLocalProjectName)]
+        llmSettings = (try? LLMSettingsStore(url: resolvedSupport.appendingPathComponent("llm-config.json")).read()) ?? LLMSettings()
         connection = WorkbenchConnection(support: support)
         calendarSync = CalendarSyncCoordinator(support: support, client: syncMode == .remoteHTTP ? client : nil, syncMode: syncMode)
         var cachedResearch: ResearchState?
@@ -693,6 +697,189 @@ struct ProjectChoice: Identifiable, Equatable {
         } catch {
             return "删除项目失败：\(error.localizedDescription)"
         }
+    }
+
+    func saveLLMSettings(_ next: LLMSettings, apiKey: String) -> String? {
+        do {
+            _ = try next.validatedEndpoint()
+            _ = try next.validatedModel()
+            try llmSettingsStore.save(next)
+            if next.provider.requiresAPIKey || !apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                try LLMKeychain.saveKey(apiKey, for: next.provider)
+            }
+            llmSettings = next
+            return nil
+        } catch {
+            return error.localizedDescription
+        }
+    }
+
+    func buildLLMExtractionContext(for rawText: String) -> LLMExtractionContext {
+        var projects = projectChoices.map(\.name)
+        for name in (taskBoards.policyProjects ?? [:]).values where !projects.contains(name) {
+            projects.append(name)
+        }
+        return LLMExtractionContext(
+            rawText: rawText,
+            referenceDate: WorkbenchDate.key(now),
+            referenceWeekday: WorkbenchDate.display(now, format: "EEEE"),
+            boards: boardPreferences,
+            existingProjects: projects,
+            existingCategories: todoCategoryCatalog.map(\.name)
+        )
+    }
+
+    @discardableResult
+    func commitExtractedItems(_ items: [LLMExtractedItem], createPrepTodosForResearch: Bool = true) throws -> Int {
+        let chosen = items.filter { $0.selected && !$0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        guard !chosen.isEmpty else { return 0 }
+        let stamp = ISO8601DateFormatter().string(from: Date())
+        let defaultCategory = todoCategoryCatalog.first?.name ?? TodoCategoryRules.defaults.first?.name ?? "Other"
+        var committed = 0
+
+        func matchedCategory(for topic: String) -> String {
+            let trimmed = topic.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty else { return defaultCategory }
+            if let exact = todoCategoryCatalog.first(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) {
+                return exact.name
+            }
+            if let partial = todoCategoryCatalog.first(where: {
+                $0.name.localizedCaseInsensitiveContains(trimmed) || trimmed.localizedCaseInsensitiveContains($0.name)
+            }) {
+                return partial.name
+            }
+            return defaultCategory
+        }
+
+        func ensurePolicyProjectID(for topic: String) -> String? {
+            let trimmed = topic.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty, trimmed.count <= 100 else { return nil }
+            let catalog = taskBoards.policyProjects ?? [:]
+            if let existing = catalog.first(where: { $0.value.caseInsensitiveCompare(trimmed) == .orderedSame }) {
+                return existing.key
+            }
+            var updated = catalog
+            let newID = UUID().uuidString.lowercased()
+            updated[newID] = trimmed
+            taskBoards.policyProjects = updated
+            return newID
+        }
+
+        for item in chosen {
+            let title = item.title.trimmingCharacters(in: .whitespacesAndNewlines)
+            let day = WorkbenchDate.completeDate(item.date).map { WorkbenchDate.key($0) } ?? WorkbenchDate.key(now)
+            let checkedPreps = item.prepSteps
+                .filter { $0.selected && !$0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+                .map { TodoSubtask(title: $0.title.trimmingCharacters(in: .whitespacesAndNewlines)) }
+
+            switch item.board {
+            case .daily:
+                let category = matchedCategory(for: item.suggestedTopic)
+                let newTodo = TodoItem(
+                    title: title,
+                    category: category,
+                    scheduledDate: day,
+                    completed: false,
+                    subtasks: checkedPreps
+                )
+                todos = try todoStore.update { $0.append(newTodo) }
+                todoReadFailed = false; todoError = ""
+                noteDesktopChange()
+                committed += 1
+
+            case .policy:
+                if !checkedPreps.isEmpty {
+                    let newTodo = TodoItem(
+                        title: title,
+                        category: matchedCategory(for: item.suggestedTopic),
+                        scheduledDate: day,
+                        completed: false,
+                        subtasks: checkedPreps
+                    )
+                    todos = try todoStore.update { $0.append(newTodo) }
+                    todoReadFailed = false; todoError = ""
+                    if !taskBoards.policyDailyIDs.contains(newTodo.id) {
+                        taskBoards.policyDailyIDs.append(newTodo.id)
+                    }
+                    if let projectID = ensurePolicyProjectID(for: item.suggestedTopic) {
+                        var links = taskBoards.policyDailyProjects ?? [:]
+                        links[newTodo.id] = projectID
+                        taskBoards.policyDailyProjects = links
+                    }
+                    noteDesktopChange()
+                } else {
+                    let projectID = ensurePolicyProjectID(for: item.suggestedTopic)
+                    let taskID = UUID().uuidString.lowercased()
+                    let task = DeliveryTask(
+                        id: taskID,
+                        title: title,
+                        projectID: projectID ?? "policy-unassigned",
+                        projectType: "projects",
+                        projectName: projectID.flatMap { taskBoards.policyProjects?[$0] } ?? "无所属项目",
+                        dueDate: day,
+                        createdAt: stamp,
+                        updatedAt: stamp
+                    )
+                    let state = try researchStore.update { $0.saveLocal(task) }
+                    applyResearch(state)
+                    if !taskBoards.policyResearchIDs.contains(taskID) {
+                        taskBoards.policyResearchIDs.append(taskID)
+                    }
+                    if let projectID {
+                        var links = taskBoards.policyResearchProjects ?? [:]
+                        links[taskID] = projectID
+                        taskBoards.policyResearchProjects = links
+                    }
+                    noteDesktopChange()
+                }
+                committed += 1
+
+            case .research:
+                let topic = item.suggestedTopic.trimmingCharacters(in: .whitespacesAndNewlines)
+                var chosenProject = projectChoices.first(where: {
+                    !topic.isEmpty && ($0.name.caseInsensitiveCompare(topic) == .orderedSame ||
+                                       $0.name.localizedCaseInsensitiveContains(topic))
+                })
+                if chosenProject == nil && syncMode == .localOnly && !topic.isEmpty {
+                    _ = appendLocalProjectsIfMissing([topic])
+                    chosenProject = projectChoices.first(where: { $0.name.caseInsensitiveCompare(topic) == .orderedSame })
+                }
+                let fallbackProject = chosenProject ?? projectChoices.first ?? ProjectChoice(
+                    name: AppProfile.current.defaultLocalProjectName,
+                    type: "projects",
+                    recordID: "default-project"
+                )
+                let task = DeliveryTask(
+                    id: UUID().uuidString.lowercased(),
+                    title: title,
+                    projectID: fallbackProject.recordID,
+                    projectType: fallbackProject.type,
+                    projectName: fallbackProject.name,
+                    dueDate: day,
+                    createdAt: stamp,
+                    updatedAt: stamp
+                )
+                let state = try researchStore.update { $0.saveLocal(task) }
+                applyResearch(state)
+                if createPrepTodosForResearch && !checkedPreps.isEmpty {
+                    let prepTodo = TodoItem(
+                        title: "准备：\(title)",
+                        category: matchedCategory(for: item.suggestedTopic),
+                        scheduledDate: day,
+                        completed: false,
+                        subtasks: checkedPreps
+                    )
+                    todos = try todoStore.update { $0.append(prepTodo) }
+                    todoReadFailed = false; todoError = ""
+                    noteDesktopChange()
+                }
+                committed += 1
+            }
+        }
+        persistCache()
+        toast = "已导入 \(committed) 项智能提取事项"
+        requestCalendarSynchronization()
+        return committed
     }
 
     static var loginPlist: URL {

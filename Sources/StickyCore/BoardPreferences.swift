@@ -1,6 +1,6 @@
 import Foundation
 
-public enum BoardColorKey: String, Codable, CaseIterable, Identifiable {
+public enum BoardColorKey: String, Codable, CaseIterable, Identifiable, Sendable {
     case purple
     case blue
     case green
@@ -69,7 +69,7 @@ public enum BoardColorKey: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-public struct BoardSlotConfig: Codable, Equatable {
+public struct BoardSlotConfig: Codable, Equatable, Sendable {
     public var title: String
     public var color: BoardColorKey
     public var visible: Bool
@@ -81,7 +81,7 @@ public struct BoardSlotConfig: Codable, Equatable {
     }
 }
 
-public struct BoardPreferences: Codable, Equatable {
+public struct BoardPreferences: Codable, Equatable, Sendable {
     public var version: Int = 1
     public var research: BoardSlotConfig
     public var policy: BoardSlotConfig

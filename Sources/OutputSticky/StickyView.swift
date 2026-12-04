@@ -80,6 +80,7 @@ struct StickyView: View {
         .sheet(isPresented: $model.showingDesktopSync) { DesktopSyncView(model: model) }
         .sheet(isPresented: $model.showingBoardSettings) { BoardSettingsView(model: model) }
         .sheet(isPresented: $model.managingLocalProjects) { LocalProjectsManagerSheet(model: model) }
+        .sheet(isPresented: $model.showingLLMInbox) { LLMInboxView(model: model) }
     }
 
     private var researchPane: some View {
@@ -134,6 +135,14 @@ struct StickyView: View {
             .accessibilityIdentifier("window-pin-toggle")
             Text(AppProfile.current.appName).subtleDepth().font(StickyFont.bold(12)).fixedSize()
             Spacer()
+            Button { model.showingLLMInbox = true } label: {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Ink.accent)
+            }
+            .buttonStyle(.plain)
+            .help("智能提取短信、邮件为待办")
+            .accessibilityLabel("智能提取短信、邮件")
             if model.syncMode == .remoteHTTP {
                 InternetSyncIndicator(model: model, calendar: model.calendarSync)
             }
@@ -149,6 +158,7 @@ struct StickyView: View {
                 .accessibilityLabel(model.syncMode == .remoteHTTP ? "刷新科研工作台" : "刷新系统日历")
             }
             Menu {
+                Button("智能提取（短信/邮件）…") { model.showingLLMInbox = true }
                 Button("职业模板 · 板块设置…") { model.showingBoardSettings = true }
                 if model.syncMode == .localOnly {
                     Button("管理本机项目…") { model.managingLocalProjects = true }

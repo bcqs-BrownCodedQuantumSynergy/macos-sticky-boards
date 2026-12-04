@@ -11,6 +11,7 @@
 - **本地优先存储**，所有待办以 `0600` 权限原子写入本机 Application Support 目录，损坏文件原样保留不覆盖；支持子待办独立完成日统计、分组内拖拽排序。
 - **精细富文本排版**，锁定字号的局部加粗斜体编辑（`⌘B`、`⌘I`），轻量 Markdown 序列化；默认采用思源宋体（回退系统华文宋体）搭配 `Latin Modern Roman`（`1.08×` 光学比例），渲染层自动加入 `0.25em` 中英数字视觉留白。
 - **可选同步扩展位**，首次启动完全离线，不发起网络请求；需要日历联动时，在日历面板勾选启用即可下拉任选本机 macOS 日历中的可写日历（iCloud、Google、Outlook、本机日历）；需要云端同步时，可实现 [RemoteSyncAdapter.swift](Sources/StickyCore/RemoteSyncAdapter.swift) 中的 `RemoteTaskSyncAdapter` 协议接入自定义后端。
+- **自带 API 智能提取（`feat/llm-inbox` 测试版）**，点击顶部星标按钮或菜单栏 `⌘L` 打开智能提取面板，直接粘贴短信、邮件、会议通知，大模型自动解析事项标题、具体日期、归属板块、主题建议、需准备事项清单；支持用户自配 DeepSeek、OpenAI、Google Gemini、Anthropic Claude、OpenRouter、本机 Ollama、自定义 OpenAI 兼容接口，API Key 仅托管于 macOS 钥匙串，所有提取项须经人工核对勾选才会写入便签。
 
 ## 快速上手
 
@@ -48,9 +49,10 @@ STICKY_SIGN_IDENTITY="Apple Development: Your Name" \
 
 验收脚本自动执行：
 
-- 49 组 `StickyCoreChecks` 纯 Swift 核心检查（任务持久化、子待办统计、三向合并、职业模板往返、自定义板块配置、可选日历设置、富文本解析）。
+- 50 组 `StickyCoreChecks` 纯 Swift 核心检查（任务持久化、子待办统计、三向合并、职业模板往返、自定义板块配置、可选日历设置、富文本解析、LLM 配置校验、结构化提取解析）。
 - 8 进程并发单实例锁竞争验收（[check-single-instance.py](scripts/check-single-instance.py)）。
 - 原生界面引擎检查（`OutputSticky --check-local`），验证原生日历热力图 371 格命中、辅助功能操作、字体字重、中英自动留白、职业模板切换、纯本地任务读写闭环。
+- 本机 Mock LLM 端到端集成验收（[check-llm-mock.py](scripts/check-llm-mock.py)），验证 OpenAI 兼容自动降级重试、Anthropic 原生协议、主题项目创建、准备清单子待办持久化。
 - `templates/` 下 14 份中英文职业模板 JSON 结构校验。
 
 ## 私人定制分叉方式
