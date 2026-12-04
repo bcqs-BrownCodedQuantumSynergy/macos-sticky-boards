@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+dist.noindex/
+build.noindex/
+.DS_Store
+__pycache__/
+*.pyc
+*.xcodeproj/
+*.xcworkspace/
