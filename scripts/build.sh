@@ -3,8 +3,8 @@ set -euo pipefail
 PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="${STICKY_APP_NAME:-Sticky Boards}"
 BUNDLE_ID="${STICKY_BUNDLE_ID:-io.github.stickyboards.app}"
-VERSION="${STICKY_VERSION:-0.1.0}"
-BUILD_NUMBER="${STICKY_BUILD:-1}"
+VERSION="${STICKY_VERSION:-0.2.0}"
+BUILD_NUMBER="${STICKY_BUILD:-2}"
 SIGN_IDENTITY="${STICKY_SIGN_IDENTITY:--}"
 
 /usr/bin/swift build --package-path "$PROJECT_ROOT" -c release --product OutputSticky

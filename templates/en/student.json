@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "student",
+  "name": "Graduate Student",
+  "summary": "Balances thesis milestones, coursework, campus errands",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "Thesis",
+      "color": "purple",
+      "visible": true
+    },
+    "policy": {
+      "title": "Coursework",
+      "color": "amber",
+      "visible": true
+    },
+    "daily": {
+      "title": "Campus Life",
+      "color": "green",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "Dissertation",
+    "Reading List",
+    "Lab Experiments"
+  ]
+}

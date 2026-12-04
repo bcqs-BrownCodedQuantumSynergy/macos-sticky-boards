@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "creator",
+  "name": "Independent Creator",
+  "summary": "Tailored for long-form creation, editorial ideas, publishing",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "Creation",
+      "color": "coral",
+      "visible": true
+    },
+    "policy": {
+      "title": "Editorial",
+      "color": "amber",
+      "visible": true
+    },
+    "daily": {
+      "title": "Publishing",
+      "color": "teal",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "Essays",
+    "Video Scripts",
+    "Newsletter"
+  ]
+}

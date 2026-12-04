@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "engineer",
+  "name": "Software Engineer",
+  "summary": "Separates deep coding, review collaboration, operational upkeep",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "Engineering",
+      "color": "teal",
+      "visible": true
+    },
+    "policy": {
+      "title": "Code Review",
+      "color": "blue",
+      "visible": true
+    },
+    "daily": {
+      "title": "Operations",
+      "color": "slate",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "Core Architecture",
+    "Release Sprint",
+    "Tech Debt"
+  ]
+}

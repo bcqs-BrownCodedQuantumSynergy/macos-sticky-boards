@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "operations",
+  "name": "Operations Lead",
+  "summary": "Tracks strategic initiatives, cross-team follow-up, routine ops",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "Initiatives",
+      "color": "blue",
+      "visible": true
+    },
+    "policy": {
+      "title": "Follow-Up",
+      "color": "amber",
+      "visible": true
+    },
+    "daily": {
+      "title": "Routine Ops",
+      "color": "slate",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "Quarterly OKRs",
+    "Process Design",
+    "Partnerships"
+  ]
+}

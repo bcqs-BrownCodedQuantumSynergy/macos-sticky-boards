@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "product",
+  "name": "产品经理",
+  "summary": "划分产品规划、跨组需求推进、日常协作",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "产品规划",
+      "color": "blue",
+      "visible": true
+    },
+    "policy": {
+      "title": "需求推进",
+      "color": "coral",
+      "visible": true
+    },
+    "daily": {
+      "title": "团队协作",
+      "color": "green",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "季度路线图",
+    "核心需求",
+    "用户调研"
+  ]
+}

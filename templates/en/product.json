@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "product",
+  "name": "Product Manager",
+  "summary": "Separates product strategy, delivery tracking, team rhythm",
+  "boards": {
+    "version": 1,
+    "research": {
+      "title": "Strategy",
+      "color": "blue",
+      "visible": true
+    },
+    "policy": {
+      "title": "Delivery",
+      "color": "coral",
+      "visible": true
+    },
+    "daily": {
+      "title": "Team Rhythm",
+      "color": "green",
+      "visible": true
+    }
+  },
+  "starterProjects": [
+    "Roadmap",
+    "Core Specs",
+    "User Research"
+  ]
+}

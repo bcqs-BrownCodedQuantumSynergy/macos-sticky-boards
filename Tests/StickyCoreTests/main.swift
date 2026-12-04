@@ -206,6 +206,38 @@ final class CoreChecks {
         expectEqual(try Data(contentsOf: url), original)
     }
 
+    func testBoardTemplatesCatalogAndShareableJSON() throws {
+        let catalog = BoardTemplateCatalog.all
+        expect(catalog.count >= 7)
+        expectEqual(Set(catalog.map(\.id)).count, catalog.count)
+        let defaults = BoardPreferences.preset(researchTitle: "Deep Work", policyTitle: "Focus Projects", dailyTitle: "Everyday")
+        for template in catalog {
+            for chinese in [true, false] {
+                let boards = template.boards(chinese: chinese)
+                expectEqual(boards.visibleSlots.count, 3)
+                for slot in WorkCalendarCategory.allCases {
+                    let title = boards.title(for: slot)
+                    expect(!title.isEmpty && title.count <= 20)
+                }
+                let shareable = ShareableBoardTemplate(
+                    id: template.id,
+                    name: template.name(chinese: chinese),
+                    summary: template.summary(chinese: chinese),
+                    boards: boards,
+                    starterProjects: template.starterProjects(chinese: chinese)
+                )
+                let encoded = try shareable.encodePretty()
+                let decoded = try ShareableBoardTemplate.decode(from: encoded, fallback: defaults)
+                expectEqual(decoded, shareable)
+            }
+        }
+        // Raw boards-config.json import also works
+        let bareData = try JSONEncoder().encode(BoardTemplateCatalog.template(id: "engineer")!.boardsZH)
+        let bareImported = try ShareableBoardTemplate.decode(from: bareData, fallback: defaults)
+        expectEqual(bareImported.boards.title(for: .research), "深度研发")
+        expectEqual(bareImported.boards.color(for: .research), .teal)
+    }
+
     func testBoardPreferencesAndOptionalSettingsPersistence() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -847,6 +879,7 @@ extension CoreChecks {
 
 let suite = CoreChecks()
 let checks: [(String, () throws -> Void)] = [
+    ("职业模板预设目录、JSON 导入导出往返", suite.testBoardTemplatesCatalogAndShareableJSON),
     ("自定义板块配色显隐、可选日历设置、本机项目目录持久化", suite.testBoardPreferencesAndOptionalSettingsPersistence),
     ("富文本加粗斜体解析往返、字面星号与日历纯文本", suite.testRichTaskTextBoldItalicRoundTripAndPlainFallback),
     ("子待办旧文件兼容、持久化和无效写入保护", suite.testSubtaskPersistenceAndLegacyCompatibility),

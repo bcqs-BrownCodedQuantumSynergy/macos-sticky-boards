@@ -60,7 +60,16 @@ import StickyCore
         try require(model.todos.count == 1, "Local daily todo save failed")
         await model.refresh()
         try require(model.storeError.isEmpty && model.sourceError.isEmpty, "Local refresh should emit no remote errors")
-        print("Local-only app verification passed: boards, tasks, daily todos, rich typography, calendar heatmap")
+        // Verify applying occupational templates preserves tasks while updating board config, starter projects
+        guard let engineer = BoardTemplateCatalog.template(id: "engineer") else {
+            throw WorkbenchFailure.message("Missing engineer template")
+        }
+        try require(model.saveBoardPreferences(engineer.boardsZH) == nil, "Applying engineer template failed")
+        let added = model.appendLocalProjectsIfMissing(engineer.starterProjectsZH)
+        try require(added == engineer.starterProjectsZH.count, "Starter projects should be appended cleanly")
+        try require(model.appendLocalProjectsIfMissing(engineer.starterProjectsZH) == 0, "Duplicate starter projects must be skipped")
+        try require(model.tasks.count == 1 && model.todos.count == 1, "Applying a template must preserve existing tasks")
+        print("Local-only app verification passed: boards, templates, tasks, daily todos, rich typography, calendar heatmap")
     }
 
     static func run(client: WorkbenchClient) async throws {
