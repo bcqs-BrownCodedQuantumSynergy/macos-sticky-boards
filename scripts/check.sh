@@ -6,6 +6,7 @@ PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BIN_DIR="$(/usr/bin/swift build --package-path "$PROJECT_ROOT" --show-bin-path)"
 /usr/bin/python3 "$PROJECT_ROOT/scripts/check-single-instance.py" "$BIN_DIR/StickyCoreChecks"
 "$BIN_DIR/OutputSticky" --check-local
+/usr/bin/python3 "$PROJECT_ROOT/scripts/check-llm-mock.py" "$BIN_DIR/OutputSticky"
 /usr/bin/python3 - "$PROJECT_ROOT/templates" <<'PY'
 import json, pathlib, sys
 root = pathlib.Path(sys.argv[1])

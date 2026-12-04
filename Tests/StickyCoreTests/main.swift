@@ -206,6 +206,65 @@ final class CoreChecks {
         expectEqual(try Data(contentsOf: url), original)
     }
 
+    func testLLMConfigValidationAndTaskExtractionParsing() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        // HTTPS allowed, loopback HTTP allowed, remote plaintext HTTP rejected
+        expectEqual(try LLMSettings(provider: .deepseek).validatedEndpoint().scheme, "https")
+        expectEqual(try LLMSettings(provider: .ollama).validatedEndpoint().host, "127.0.0.1")
+        expectThrows(try LLMSettings(provider: .custom, endpointURL: "http://api.example.com/v1/chat/completions", model: "m").validatedEndpoint())
+        expectThrows(try LLMSettings(provider: .custom, endpointURL: "https://api.example.com/v1/chat/completions", model: "  ").validatedModel())
+
+        let configURL = dir.appendingPathComponent("llm-config.json")
+        let store = LLMSettingsStore(url: configURL)
+        let savedCfg = LLMSettings(provider: .openai, endpointURL: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini", timeoutSeconds: 40)
+        try store.save(savedCfg)
+        expectEqual(try store.read(), savedCfg)
+        let perms = try FileManager.default.attributesOfItem(atPath: configURL.path)[.posixPermissions] as! NSNumber
+        expectEqual(perms.intValue & 0o777, 0o600)
+
+        // Prompt includes live custom board titles, reference date, existing projects
+        var boards = BoardPreferences.preset(researchTitle: "深度研发", policyTitle: "评审联调", dailyTitle: "运维日常")
+        boards.policy.visible = false
+        let ctx = LLMExtractionContext(
+            rawText: "周二上午10点架构评审，请准备设计文档",
+            referenceDate: "2026-12-04",
+            referenceWeekday: "星期五",
+            boards: boards,
+            existingProjects: ["核心架构"],
+            existingCategories: ["Work", "Other"]
+        )
+        let prompts = LLMTaskExtractor.buildPrompts(context: ctx)
+        expect(prompts.user.contains("深度研发"))
+        expect(prompts.user.contains("2026-12-04"))
+        expect(prompts.user.contains("核心架构"))
+
+        // OpenAI envelope + markdown code fence + hidden board snapping + prep dedup
+        let openAIJSON = """
+        {"choices":[{"message":{"content":"```json\\n{\\"summary\\":\\"架构评审通知\\",\\"items\\":[{\\"title\\":\\"上午 10:00 架构评审会\\",\\"date\\":\\"2026-12-08\\",\\"time_hint\\":\\"10:00\\",\\"board\\":\\"policy\\",\\"suggested_topic\\":\\"核心架构\\",\\"topic_reason\\":\\"匹配既有项目\\",\\"prep_steps\\":[\\"准备设计文档\\",\\"准备设计文档\\",\\"导出接口列表\\"]},{\\"title\\":\\"补充测试环境账号\\",\\"date\\":\\"invalid-date\\",\\"board\\":\\"daily\\",\\"suggested_topic\\":\\"Work\\",\\"prep_steps\\":[]}]}\\n```"}}]}
+        """
+        let openAIText = try LLMTaskExtractor.extractMessageText(from: Data(openAIJSON.utf8), anthropic: false)
+        let parsed = try LLMTaskExtractor.parseExtraction(from: openAIText, context: ctx)
+        expectEqual(parsed.summary, "架构评审通知")
+        expectEqual(parsed.items.count, 2)
+        expectEqual(parsed.items[0].date, "2026-12-08")
+        // Policy board was hidden, so it snaps to a visible board
+        expect(boards.isVisible(parsed.items[0].board))
+        expectEqual(parsed.items[0].prepSteps.map(\.title), ["准备设计文档", "导出接口列表"])
+        expectEqual(parsed.items[1].date, "2026-12-04")
+
+        // Anthropic native envelope
+        let anthropicJSON = """
+        {"content":[{"type":"text","text":"{\\"summary\\":\\"Email\\",\\"items\\":[{\\"title\\":\\"Submit slides\\",\\"date\\":\\"2026-12-09\\",\\"board\\":\\"research\\",\\"suggested_topic\\":\\"核心架构\\",\\"prep_steps\\":[\\"Export PDF\\"]}]}"}]}
+        """
+        let anthropicText = try LLMTaskExtractor.extractMessageText(from: Data(anthropicJSON.utf8), anthropic: true)
+        let parsedAnthropic = try LLMTaskExtractor.parseExtraction(from: anthropicText, context: ctx)
+        expectEqual(parsedAnthropic.items.first?.title, "Submit slides")
+        expectEqual(parsedAnthropic.items.first?.board, .research)
+    }
+
     func testBoardTemplatesCatalogAndShareableJSON() throws {
         let catalog = BoardTemplateCatalog.all
         expect(catalog.count >= 7)
@@ -879,6 +938,7 @@ extension CoreChecks {
 
 let suite = CoreChecks()
 let checks: [(String, () throws -> Void)] = [
+    ("LLM 配置校验、提示词构造、OpenAI/Anthropic 结构化提取解析", suite.testLLMConfigValidationAndTaskExtractionParsing),
     ("职业模板预设目录、JSON 导入导出往返", suite.testBoardTemplatesCatalogAndShareableJSON),
     ("自定义板块配色显隐、可选日历设置、本机项目目录持久化", suite.testBoardPreferencesAndOptionalSettingsPersistence),
     ("富文本加粗斜体解析往返、字面星号与日历纯文本", suite.testRichTaskTextBoldItalicRoundTripAndPlainFallback),

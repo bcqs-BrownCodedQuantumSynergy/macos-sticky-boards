@@ -11,6 +11,7 @@ A zero-dependency, local-first floating multi-board todo framework built with na
 - **Local-first durability**, atomic JSON persistence (`0600` permissions), corrupted-file preservation, subtasks with independent completion dates, drag reordering within grouped deadlines.
 - **Inline rich typography**, fixed-size partial bold, italic editing (`⌘B`, `⌘I`, lightweight Markdown serialization), `Source Han Serif CN` paired with `Latin Modern Roman` (`1.08×` optical scale), automatic `0.25em` CJK-Latin display spacing.
 - **Optional sync adapters**, starts strictly offline in pure local mode. Enable macOS Calendar bidirectional sync with any writable calendar (iCloud, Google, Outlook, Local) from the calendar popover, or plug in a custom backend via `RemoteTaskSyncAdapter`.
+- **BYOK LLM Smart Paste (experimental on `feat/llm-inbox`)**, paste any SMS, email, or meeting invite into the sparkle inbox (`⌘L`) to extract actionable tasks, resolved dates, board/topic suggestions, concrete preparation subtasks using your own API key (DeepSeek, OpenAI, Google Gemini, Anthropic Claude, OpenRouter, local Ollama, or any OpenAI-compatible gateway). API keys stay in macOS Keychain; nothing writes to your boards until you review, edit, confirm.
 
 ## Quick Start
 
@@ -48,9 +49,10 @@ STICKY_SIGN_IDENTITY="Apple Development: Your Name" \
 
 The test harness verifies:
 
-- 49 pure-Swift `StickyCoreChecks` covering task persistence, subtask rollup, board placement, three-way merge, rich text parsing, occupational templates, custom board preferences, optional calendar settings.
+- 50 pure-Swift `StickyCoreChecks` covering task persistence, subtask rollup, board placement, three-way merge, rich text parsing, occupational templates, custom board preferences, optional calendar settings, LLM config/extraction parsing.
 - 8-process single-instance file-lock race check (`scripts/check-single-instance.py`).
 - Headless AppKit/CoreText checks (`OutputSticky --check-local`) covering native calendar grid hit-testing, accessibility actions, font metrics, CJK-Latin spacing, template switching, local-only task round-trip.
+- Loopback mock LLM server integration (`scripts/check-llm-mock.py`) verifying OpenAI-compatible retry fallback, Anthropic native wire format, suggested project persistence, preparation subtasks.
 - Schema check over every JSON file under `templates/`.
 
 ## Framework Architecture
@@ -60,6 +62,8 @@ Sources/
   StickyCore/                 # Pure Swift library (zero AppKit/SwiftUI)
     BoardPreferences.swift    # Custom board names, 7 palettes, visibility
     BoardTemplates.swift      # 7 built-in occupational presets, JSON import/export
+    LLMConfig.swift           # BYOK provider presets, HTTPS/localhost URL guard
+    LLMTaskExtraction.swift   # Prompt builder, OpenAI/Anthropic JSON parser
     CalendarSettings.swift    # Opt-in calendar binding persistence
     RemoteSyncAdapter.swift   # Extension protocol for custom sync backends
     Todos.swift               # Daily todos, subtasks, atomic JSON store

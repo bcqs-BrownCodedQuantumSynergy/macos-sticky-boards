@@ -37,6 +37,50 @@ import StickyCore
         print("原生日历检查通过：371个日期命中、间隙、辅助功能点击、分类与跨周更新")
     }
 
+    static func runLLMMock(baseURL: URL) async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("sticky-boards-llm-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let model = AppModel(supportDirectory: dir, syncMode: .localOnly)
+        let client = LLMClient()
+
+        // 1. OpenAI-compatible extraction (with server forcing response_format 400 fallback retry)
+        let openAISettings = LLMSettings(
+            provider: .custom,
+            endpointURL: baseURL.appendingPathComponent("v1/chat/completions").absoluteString,
+            model: "mock-openai-model",
+            timeoutSeconds: 15
+        )
+        let ping = try await client.testConnection(settings: openAISettings, apiKey: "mock-key")
+        try require(ping == "OK", "OpenAI mock ping mismatch")
+        let ctx = model.buildLLMExtractionContext(
+            for: "下周二上午9:30在302会议室召开课题中期汇报会，请准备15分钟PPT、打印6份摘要。"
+        )
+        let extracted = try await client.extractTasks(context: ctx, settings: openAISettings, apiKey: "mock-key")
+        try require(extracted.items.count == 2, "Expected 2 extracted items from OpenAI mock")
+        let committed = try model.commitExtractedItems(extracted.items, createPrepTodosForResearch: true)
+        try require(committed == 2, "Expected 2 committed items")
+
+        // Verify disk reload preserves new topic project, Board 1 task, companion prep subtasks, Board 3 subtasks
+        let reopened = AppModel(supportDirectory: dir, syncMode: .localOnly)
+        try require(reopened.tasks.count == 1, "Board 1 extracted task did not persist")
+        try require(reopened.localProjects.contains(where: { $0.name == "课题中期汇报" }), "Suggested topic project did not persist")
+        try require(reopened.todos.count == 2, "Expected daily item plus companion research prep checklist")
+        try require(reopened.todos.contains(where: { $0.subtasks.count == 2 }), "Prep steps did not persist as TodoSubtask items")
+
+        // 2. Native Anthropic Messages API wire format
+        let anthropicSettings = LLMSettings(
+            provider: .anthropic,
+            endpointURL: baseURL.appendingPathComponent("v1/messages").absoluteString,
+            model: "mock-claude-model",
+            timeoutSeconds: 15
+        )
+        let claudePing = try await client.testConnection(settings: anthropicSettings, apiKey: "mock-anthropic-key")
+        try require(claudePing == "OK", "Anthropic mock ping mismatch")
+        let claudeExtracted = try await client.extractTasks(context: ctx, settings: anthropicSettings, apiKey: "mock-anthropic-key")
+        try require(claudeExtracted.items.count == 1, "Anthropic mock extraction count mismatch")
+        print("LLM mock integration passed: OpenAI fallback retry, Anthropic wire format, topic suggestion, prep subtasks persistence")
+    }
+
     static func runLocalOnly() async throws {
         try checkNativeCalendarGrid()
         try checkRichTextEditorAndFonts()

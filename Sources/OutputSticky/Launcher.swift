@@ -123,6 +123,7 @@ final class InteractiveHostingView<Content: View>: NSHostingView<Content> {
         menu.removeAllItems()
         add(menu, "显示便签", #selector(showSticky), key: "o")
         add(menu, "收起便签", #selector(hideSticky))
+        add(menu, "智能提取（短信/邮件）…", #selector(openLLMInbox), key: "l")
         add(menu, "板块设置…", #selector(openBoardSettings), key: ",")
         if AppProfile.current.supportsWorkbenchMenu && model.syncMode == .remoteHTTP {
             menu.addItem(.separator())
@@ -148,6 +149,10 @@ final class InteractiveHostingView<Content: View>: NSHostingView<Content> {
     @objc func openBoardSettings() {
         showSticky()
         model.showingBoardSettings = true
+    }
+    @objc func openLLMInbox() {
+        showSticky()
+        model.showingLLMInbox = true
     }
     @objc func refreshSource() { Task { await model.refresh() } }
     @objc func openWorkbench() { model.openWorkbench() }
@@ -184,6 +189,16 @@ final class InteractiveHostingView<Content: View>: NSHostingView<Content> {
             Task {
                 do { try await DesktopSyncChecks.run(client: WorkbenchClient(base: url)); exit(0) }
                 catch { fputs("多Mac检查失败：\(error.localizedDescription)\n", stderr); exit(1) }
+            }
+            dispatchMain()
+        } else if arguments.contains("--check-llm") {
+            guard let url = fixtureURL(arguments) else {
+                fputs("LLM mock check requires an isolated loopback URL\n", stderr); exit(2)
+            }
+            AppConfiguration.isFixture = true
+            Task {
+                do { try await OfflineChecks.runLLMMock(baseURL: url); exit(0) }
+                catch { fputs("LLM mock check failed: \(error.localizedDescription)\n", stderr); exit(1) }
             }
             dispatchMain()
         } else if arguments.contains("--check-local") {
