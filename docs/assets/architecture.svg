@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-label="Modular architecture: StickyCore, OutputSticky, and optional adapters">
+  <rect x="0" y="0" width="1100" height="300" rx="20" fill="#F7FAF8"/>
+  <rect x="0.75" y="0.75" width="1098.5" height="298.5" rx="19.25" fill="none" stroke="#DCE8E0" stroke-width="1.5"/>
+
+  <!-- Heading -->
+  <text x="36" y="31" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#1A3D2B">Modular Architecture</text>
+  <text x="1064" y="30" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#4E6A59">Pure Swift core | native macOS shell | opt-in adapters</text>
+
+  <!-- Column 1: StickyCore -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="36" y="46" width="322" height="224" rx="16" fill="#FFFFFF" stroke="#D7E4DC" stroke-width="1.2"/>
+    <rect x="56" y="62" width="40" height="4" rx="2" fill="#2E664A"/>
+    <text x="56" y="88" font-size="19" font-weight="800" fill="#1A3D2B">StickyCore</text>
+    <text x="56" y="106" font-size="11.5" fill="#52705F">Pure Swift library | zero AppKit / SwiftUI</text>
+
+    <circle cx="60" cy="124" r="2.5" fill="#3C8C63"/>
+    <text x="70" y="128" font-size="12" fill="#2C4437">BoardPreferences</text>
+    <circle cx="60" cy="144" r="2.5" fill="#3C8C63"/>
+    <text x="70" y="148" font-size="12" fill="#2C4437">BoardTemplates</text>
+    <circle cx="60" cy="164" r="2.5" fill="#3C8C63"/>
+    <text x="70" y="168" font-size="12" fill="#2C4437">Todos &amp; Subtasks</text>
+    <circle cx="60" cy="184" r="2.5" fill="#3C8C63"/>
+    <text x="70" y="188" font-size="12" fill="#2C4437">RichTaskText</text>
+    <circle cx="60" cy="204" r="2.5" fill="#3C8C63"/>
+    <text x="70" y="208" font-size="12" fill="#2C4437">DesktopSync 3-Way Merge</text>
+    <circle cx="60" cy="224" r="2.5" fill="#3C8C63"/>
+    <text x="70" y="228" font-size="12" fill="#2C4437">WorkCalendar</text>
+    <circle cx="60" cy="244" r="2.5" fill="#3C8C63"/>
+    <text x="70" y="248" font-size="12" fill="#2C4437">POSIX InstanceLock</text>
+
+    <!-- Column 2: OutputSticky -->
+    <rect x="389" y="46" width="322" height="224" rx="16" fill="#FFFFFF" stroke="#D7E4DC" stroke-width="1.2"/>
+    <rect x="409" y="62" width="40" height="4" rx="2" fill="#3C8C63"/>
+    <text x="409" y="88" font-size="19" font-weight="800" fill="#1A3D2B">OutputSticky</text>
+    <text x="409" y="106" font-size="11.5" fill="#52705F">Native macOS shell | SwiftUI + AppKit</text>
+
+    <circle cx="413" cy="124" r="2.5" fill="#3C8C63"/>
+    <text x="423" y="128" font-size="12" fill="#2C4437">Floating SwiftUI Multi-Board UI</text>
+    <circle cx="413" cy="144" r="2.5" fill="#3C8C63"/>
+    <text x="423" y="148" font-size="12" fill="#2C4437">CoreText CJK / Latin Optical Typography</text>
+    <circle cx="413" cy="164" r="2.5" fill="#3C8C63"/>
+    <text x="423" y="168" font-size="12" fill="#2C4437">60 fps NSView 371-Day Heatmap</text>
+    <circle cx="413" cy="184" r="2.5" fill="#3C8C63"/>
+    <text x="423" y="188" font-size="12" fill="#2C4437">Single-File AppProfile Fork</text>
+
+    <rect x="409" y="208" width="282" height="46" rx="10" fill="#F1F7F3" stroke="#D6E6DB" stroke-width="1"/>
+    <text x="423" y="227" font-size="10.5" font-weight="700" fill="#2E664A">Menu-bar LSUIElement | Always-on-top</text>
+    <text x="423" y="243" font-size="10.5" fill="#567262">Starts offline in local-only mode</text>
+
+    <!-- Column 3: Optional Adapters -->
+    <rect x="742" y="46" width="322" height="224" rx="16" fill="#FFFFFF" stroke="#D7E4DC" stroke-width="1.2"/>
+    <rect x="762" y="62" width="40" height="4" rx="2" fill="#C27D1A"/>
+    <text x="762" y="88" font-size="19" font-weight="800" fill="#1A3D2B">Optional Adapters</text>
+    <text x="762" y="106" font-size="11.5" fill="#52705F">Strictly opt-in | zero network by default</text>
+
+    <rect x="762" y="114" width="176" height="24" rx="12" fill="#F7EEDC" stroke="#DEB463" stroke-width="1"/>
+    <text x="850" y="130" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.4" fill="#8A5A12">DEFAULT: ZERO NETWORK</text>
+
+    <circle cx="766" cy="154" r="2.5" fill="#C27D1A"/>
+    <text x="776" y="158" font-size="12" font-weight="600" fill="#2C4437">EventKit macOS Calendar Sync</text>
+    <text x="776" y="173" font-size="10.5" fill="#60796A">Two-way sync with any writable calendar</text>
+
+    <circle cx="766" cy="190" r="2.5" fill="#C27D1A"/>
+    <text x="776" y="194" font-size="12" font-weight="600" fill="#2C4437">Custom RemoteTaskSyncAdapter</text>
+    <text x="776" y="209" font-size="10.5" fill="#60796A">Plug in your own backend protocol</text>
+
+    <circle cx="766" cy="226" r="2.5" fill="#C27D1A"/>
+    <text x="776" y="230" font-size="12" font-weight="600" fill="#2C4437">Experimental BYOK LLM Inbox</text>
+    <text x="776" y="245" font-size="10.5" fill="#60796A">Preview branch: feat/llm-inbox</text>
+  </g>
+
+  <!-- Flow arrows -->
+  <g fill="none" stroke="#7EA890" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="362" y1="158" x2="378" y2="158"/>
+    <path d="M374 152 L381 158 L374 164"/>
+    <line x1="715" y1="158" x2="731" y2="158"/>
+    <path d="M727 152 L734 158 L727 164"/>
+  </g>
+</svg>

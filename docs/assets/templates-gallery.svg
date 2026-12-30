@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="1100" height="320" role="img" aria-label="7 built-in occupational templates and custom JSON templates">
+  <rect x="0" y="0" width="1100" height="320" rx="20" fill="#F7FAF8"/>
+  <rect x="0.75" y="0.75" width="1098.5" height="318.5" rx="19.25" fill="none" stroke="#DCE8E0" stroke-width="1.5"/>
+
+  <!-- Heading -->
+  <text x="24" y="37" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1A3D2B">7 Built-in Occupational Templates</text>
+  <text x="1076" y="36" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#4E6A59">One-click switch in Board Settings | JSON import / export</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- Row 1: General Focus, Faculty Researcher, Software Engineer, Graduate Student -->
+    <g>
+      <rect x="24" y="54" width="254" height="110" rx="14" fill="#FFFFFF" stroke="#DCE8E0" stroke-width="1.2"/>
+      <text x="39" y="80" font-size="13.5" font-weight="700" fill="#1A3D2B">General Focus</text>
+      <circle cx="263" cy="75" r="5" fill="#6E3AB7"/>
+      <circle cx="249" cy="75" r="5" fill="#2765A5"/>
+      <circle cx="235" cy="75" r="5" fill="#399465"/>
+      <circle cx="45" cy="104" r="4.5" fill="#6E3AB7"/>
+      <text x="57" y="108" font-size="11.5" fill="#3A5244">Deep Work</text>
+      <circle cx="45" cy="124" r="4.5" fill="#2765A5"/>
+      <text x="57" y="128" font-size="11.5" fill="#3A5244">Focus Projects</text>
+      <circle cx="45" cy="144" r="4.5" fill="#399465"/>
+      <text x="57" y="148" font-size="11.5" fill="#3A5244">Everyday</text>
+    </g>
+
+    <g>
+      <rect x="290" y="54" width="254" height="110" rx="14" fill="#FFFFFF" stroke="#DCE8E0" stroke-width="1.2"/>
+      <text x="305" y="80" font-size="13.5" font-weight="700" fill="#1A3D2B">Faculty Researcher</text>
+      <circle cx="529" cy="75" r="5" fill="#6E3AB7"/>
+      <circle cx="515" cy="75" r="5" fill="#2765A5"/>
+      <circle cx="501" cy="75" r="5" fill="#399465"/>
+      <circle cx="311" cy="104" r="4.5" fill="#6E3AB7"/>
+      <text x="323" y="108" font-size="11.5" fill="#3A5244">Research</text>
+      <circle cx="311" cy="124" r="4.5" fill="#2765A5"/>
+      <text x="323" y="128" font-size="11.5" fill="#3A5244">Policy Briefs</text>
+      <circle cx="311" cy="144" r="4.5" fill="#399465"/>
+      <text x="323" y="148" font-size="11.5" fill="#3A5244">Admin Duties</text>
+    </g>
+
+    <g>
+      <rect x="556" y="54" width="254" height="110" rx="14" fill="#FFFFFF" stroke="#DCE8E0" stroke-width="1.2"/>
+      <text x="571" y="80" font-size="13.5" font-weight="700" fill="#1A3D2B">Software Engineer</text>
+      <circle cx="795" cy="75" r="5" fill="#1D7A74"/>
+      <circle cx="781" cy="75" r="5" fill="#2765A5"/>
+      <circle cx="767" cy="75" r="5" fill="#4D5E70"/>
+      <circle cx="577" cy="104" r="4.5" fill="#1D7A74"/>
+      <text x="589" y="108" font-size="11.5" fill="#3A5244">Engineering</text>
+      <circle cx="577" cy="124" r="4.5" fill="#2765A5"/>
+      <text x="589" y="128" font-size="11.5" fill="#3A5244">Code Review</text>
+      <circle cx="577" cy="144" r="4.5" fill="#4D5E70"/>
+      <text x="589" y="148" font-size="11.5" fill="#3A5244">Operations</text>
+    </g>
+
+    <g>
+      <rect x="822" y="54" width="254" height="110" rx="14" fill="#FFFFFF" stroke="#DCE8E0" stroke-width="1.2"/>
+      <text x="837" y="80" font-size="13.5" font-weight="700" fill="#1A3D2B">Graduate Student</text>
+      <circle cx="1061" cy="75" r="5" fill="#6E3AB7"/>
+      <circle cx="1047" cy="75" r="5" fill="#C27D1A"/>
+      <circle cx="1033" cy="75" r="5" fill="#399465"/>
+      <circle cx="843" cy="104" r="4.5" fill="#6E3AB7"/>
+      <text x="855" y="108" font-size="11.5" fill="#3A5244">Thesis</text>
+      <circle cx="843" cy="124" r="4.5" fill="#C27D1A"/>
+      <text x="855" y="128" font-size="11.5" fill="#3A5244">Coursework</text>
+      <circle cx="843" cy="144" r="4.5" fill="#399465"/>
+      <text x="855" y="148" font-size="11.5" fill="#3A5244">Campus Life</text>
+    </g>
+
+    <!-- Row 2: Product Manager, Independent Creator, Operations Lead, Custom JSON -->
+    <g>
+      <rect x="24" y="176" width="254" height="110" rx="14" fill="#FFFFFF" stroke="#DCE8E0" stroke-width="1.2"/>
+      <text x="39" y="202" font-size="13.5" font-weight="700" fill="#1A3D2B">Product Manager</text>
+      <circle cx="263" cy="197" r="5" fill="#2765A5"/>
+      <circle cx="249" cy="197" r="5" fill="#B8473F"/>
+      <circle cx="235" cy="197" r="5" fill="#399465"/>
+      <circle cx="45" cy="226" r="4.5" fill="#2765A5"/>
+      <text x="57" y="230" font-size="11.5" fill="#3A5244">Strategy</text>
+      <circle cx="45" cy="246" r="4.5" fill="#B8473F"/>
+      <text x="57" y="250" font-size="11.5" fill="#3A5244">Delivery</text>
+      <circle cx="45" cy="266" r="4.5" fill="#399465"/>
+      <text x="57" y="270" font-size="11.5" fill="#3A5244">Team Rhythm</text>
+    </g>
+
+    <g>
+      <rect x="290" y="176" width="254" height="110" rx="14" fill="#FFFFFF" stroke="#DCE8E0" stroke-width="1.2"/>
+      <text x="305" y="202" font-size="13.5" font-weight="700" fill="#1A3D2B">Independent Creator</text>
+      <circle cx="529" cy="197" r="5" fill="#B8473F"/>
+      <circle cx="515" cy="197" r="5" fill="#C27D1A"/>
+      <circle cx="501" cy="197" r="5" fill="#1D7A74"/>
+      <circle cx="311" cy="226" r="4.5" fill="#B8473F"/>
+      <text x="323" y="230" font-size="11.5" fill="#3A5244">Creation</text>
+      <circle cx="311" cy="246" r="4.5" fill="#C27D1A"/>
+      <text x="323" y="250" font-size="11.5" fill="#3A5244">Editorial</text>
+      <circle cx="311" cy="266" r="4.5" fill="#1D7A74"/>
+      <text x="323" y="270" font-size="11.5" fill="#3A5244">Publishing</text>
+    </g>
+
+    <g>
+      <rect x="556" y="176" width="254" height="110" rx="14" fill="#FFFFFF" stroke="#DCE8E0" stroke-width="1.2"/>
+      <text x="571" y="202" font-size="13.5" font-weight="700" fill="#1A3D2B">Operations Lead</text>
+      <circle cx="795" cy="197" r="5" fill="#2765A5"/>
+      <circle cx="781" cy="197" r="5" fill="#C27D1A"/>
+      <circle cx="767" cy="197" r="5" fill="#4D5E70"/>
+      <circle cx="577" cy="226" r="4.5" fill="#2765A5"/>
+      <text x="589" y="230" font-size="11.5" fill="#3A5244">Initiatives</text>
+      <circle cx="577" cy="246" r="4.5" fill="#C27D1A"/>
+      <text x="589" y="250" font-size="11.5" fill="#3A5244">Follow-Up</text>
+      <circle cx="577" cy="266" r="4.5" fill="#4D5E70"/>
+      <text x="589" y="270" font-size="11.5" fill="#3A5244">Routine Ops</text>
+    </g>
+
+    <!-- Card 8: Custom JSON templates -->
+    <g>
+      <rect x="822" y="176" width="254" height="110" rx="14" fill="#F0F6F2" stroke="#BFD8C7" stroke-width="1.5"/>
+      <text x="837" y="202" font-size="13.5" font-weight="700" fill="#1A3D2B">Custom JSON Templates</text>
+      <rect x="1014" y="186" width="48" height="20" rx="10" fill="#2E664A"/>
+      <text x="1038" y="200" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">JSON</text>
+      <rect x="837" y="217" width="9" height="9" rx="2" fill="#3C8C63"/>
+      <text x="853" y="226" font-size="11.5" fill="#2F4A3C">Import / Export templates</text>
+      <rect x="837" y="237" width="9" height="9" rx="2" fill="#6E9B7F"/>
+      <text x="853" y="246" font-size="11.5" fill="#2F4A3C">Versioned JSON schema v1</text>
+      <rect x="837" y="257" width="9" height="9" rx="2" fill="#C27D1A"/>
+      <text x="853" y="266" font-size="11.5" fill="#2F4A3C">Start from any role preset</text>
+    </g>
+  </g>
+</svg>
